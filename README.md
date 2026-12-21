@@ -5,11 +5,11 @@ You can [run this demo](#how-to-run-this-demo) on your own computer and experime
 
 ---
 
-## Origin and my contribution
+## Origin and coursework additions
 
 This repository is coursework from my master's degree at Cnam. The original demo (architecture, container images and federated learning code) comes from the Cnam project [`goyban/fladdps_container`](https://gitlab.roc.cnam.fr/goyban/fladdps_container) and is not my work.
 
-What I added:
+Added for this coursework:
 
 - **A third federated learning client** with its inference container: Docker Compose services (ARM version), network addressing and Kafka topics.
 - **Load balancing of the training batches** between the clients, in [`NDPPF/config/ndppf.py`](NDPPF/config/ndppf.py):
