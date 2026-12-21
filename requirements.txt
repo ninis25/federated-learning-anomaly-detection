@@ -1,0 +1,4 @@
+# Needed on the host to run live_plots.py
+matplotlib==3.10.6
+pandas==2.3.3
+python-dotenv>=1.0

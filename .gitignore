@@ -1,1 +1,14 @@
+# Outputs
 /Output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+rtplot/
+
+# Local configuration (copy .env.example to .env)
+.env
+
+.DS_Store
