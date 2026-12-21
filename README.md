@@ -5,6 +5,26 @@ You can [run this demo](#how-to-run-this-demo) on your own computer and experime
 
 ---
 
+## Origin and my contribution
+
+This repository is coursework from my master's degree at Cnam. The original demo (architecture, container images and federated learning code) comes from the Cnam project [`goyban/fladdps_container`](https://gitlab.roc.cnam.fr/goyban/fladdps_container) and is not my work.
+
+What I added:
+
+- **A third federated learning client** with its inference container: Docker Compose services (ARM version), network addressing and Kafka topics.
+- **Load balancing of the training batches** between the clients, in [`NDPPF/config/ndppf.py`](NDPPF/config/ndppf.py):
+  - scenario 1: round robin, each client receives the same share
+  - scenario 2: weighted, 20% / 30% / 50% for clients 1, 2 and 3 (current version)
+- **Live plot of the three clients** in [`live_plots.py`](live_plots.py).
+
+Result of a run with three clients (reconstruction error against the anomaly threshold):
+
+![Three clients, MSE against threshold](scrreen-task2/task2.png)
+
+> Use `docker-compose-arm.yaml` for the three-client version. `docker-compose-x86.yaml` is still the original two-pipeline layout, and `.env.example` does not define all the addresses it needs.
+
+---
+
 ## Overview
 
 The system simulates a small-scale federated learning setup with multiple data sources, preprocessing, training, and inference components — all running as **containers**.
@@ -169,7 +189,11 @@ This is the recommended way since its ready to run and metrics (CPU, RAM, ...) a
     ```
     **In order for `live_plots.py` to work properly you need to install `pandas`, `matplotlib` and `dotenv`.**
 
-    **If you already have python venv on our machine, you should be able to `source rtplot/bin/activate`.**
+    ```
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    ```
 
 ---
 #### Explore the code
@@ -188,7 +212,8 @@ This is the recommended way since its ready to run and metrics (CPU, RAM, ...) a
     │   ├── config                  # Configs and start scripts
     │   └── network_data_preprocessing_function                 # The source code
     ├── README.md
-    ├── .env                        # Main .env file, contains variables, IP addresses and global configs like Number of rounds, epochs, ...
+    ├── requirements.txt            # Python packages for live_plots.py
+    ├── .env.example                # Template copied to .env on first run, contains variables, IP addresses and global configs like Number of rounds, epochs, ...
     └── start_datapipeline.sh       # Main script to run the Datapipeline
     
 

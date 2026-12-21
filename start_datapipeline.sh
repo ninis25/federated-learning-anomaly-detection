@@ -27,6 +27,12 @@ if [[ ! -f "$COMPOSE_FILE" ]]; then
   exit 1
 fi
 
+# Create the local .env from the template on first run
+if [[ ! -f .env ]]; then
+  echo "No .env found, creating it from .env.example"
+  cp .env.example .env
+fi
+
 # Function to remove a network if it exists
 remove_network_if_exists() {
   local network="$1"
